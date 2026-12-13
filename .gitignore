@@ -1,0 +1,47 @@
+# Binari compilati
+dist/
+bin/
+zettel.bin
+zettel_linux_amd64
+zettel_test
+zettel/zettelkasten_tool
+
+# Backup locali (cartelle backup_* e _backup_*)
+backup_*/
+_backup_*/
+backups/
+zettel/backup/
+
+# Cache Go
+.test_go/
+
+# Python junk (rimasto da test precedenti)
+__pycache__/
+*.pyc
+__init__.py
+
+# File con nomi corrotti (tool call accidentali)
+*"}<tool_call|>*
+*"}<tool_call|><|channel>*
+
+# Editor swap / backup
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.iml
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Note di test locali
+test_notes/
+test_notes_cycle/
+notes/
+
+# Archivi
+*.tar.gz
+*.zip
