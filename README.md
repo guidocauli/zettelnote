@@ -2,13 +2,15 @@
 
 **[🇮🇹 Italiano](README.it.md)** | **[🇬🇧 English](README.en.md)**
 
-TUI Zettelkasten per il terminale — browser a due pannelli, editor markdown con syntax highlighting, backlinks navigabili, ricerca istantanea e rendering glamour.
-
-Terminal Zettelkasten TUI — two-panel browser, markdown editor with syntax highlighting, navigable backlinks, instant search and glamour rendering.
-
 ---
 
-## Quick start / Avvio rapido
+## 🇮🇹 Italiano
+
+### Cos'è
+
+**zettelnote** è un client Zettelkasten da terminale (TUI) con browser a due pannelli, editor markdown con syntax highlighting, backlinks navigabili, ricerca istantanea stile fzf e rendering markdown con glamour.
+
+### Avvio rapido
 
 ```bash
 git clone https://github.com/guidocauli/zettelnote.git
@@ -18,7 +20,7 @@ bash install.sh
 zettelnote ~/my-notes
 ```
 
-## Installazione / Installation
+### Installazione
 
 | Metodo | Comando |
 |--------|---------|
@@ -26,14 +28,41 @@ zettelnote ~/my-notes
 | **Binario precompilato** | Scarica da [Releases](https://github.com/guidocauli/zettelnote/releases) |
 | **Build manuale** | `CGO_ENABLED=0 go build -ldflags "-s -w" -o zettelnote .` |
 
-Per la guida completa all'installazione su Linux, macOS e Windows, consulta:
+Documentazione completa: **[README.it.md](README.it.md)**
 
-- **[README.it.md](README.it.md)** — documentazione completa in italiano
-- **[README.en.md](README.en.md)** — full documentation in English
+---
 
-## Licenza / License
+## 🇬🇧 English
 
-GPL-3.0 — vedi [LICENSE](LICENSE) / see [LICENSE](LICENSE)
+### What is it
+
+**zettelnote** is a terminal Zettelkasten client (TUI) with a two-panel browser, markdown editor with syntax highlighting, navigable backlinks, instant fzf-style search, and glamour markdown rendering.
+
+### Quick start
+
+```bash
+git clone https://github.com/guidocauli/zettelnote.git
+cd zettelnote
+bash build.sh 0.5.4
+bash install.sh
+zettelnote ~/my-notes
+```
+
+### Installation
+
+| Method | Command |
+|--------|---------|
+| **From source** | `git clone … && bash build.sh && bash install.sh` |
+| **Pre-built binary** | Download from [Releases](https://github.com/guidocauli/zettelnote/releases) |
+| **Manual build** | `CGO_ENABLED=0 go build -ldflags "-s -w" -o zettelnote .` |
+
+Full documentation: **[README.en.md](README.en.md)**
+
+---
+
+## License / Licenza
+
+GPL-3.0 — see [LICENSE](LICENSE)
 
 ---
 

@@ -1,6 +1,6 @@
 # zettelnote
 
-[🇮🇹 Italiano](README.md) | [🇬🇧 English](README.en.md)
+[🇮🇹 Italiano](README.it.md) | [🇬🇧 English](README.en.md)
 
 Terminal Zettelkasten TUI — two-panel browser, markdown editor with syntax highlighting, navigable backlinks, instant search and glamour rendering.
 
