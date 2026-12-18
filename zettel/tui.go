@@ -388,18 +388,27 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		if m.Browser.Current() != nil {
 			selectedID = m.Browser.Current().ID
 		}
+
+		// Preserva il filtro attivo prima di ricostruire il browser.
+		activeFilter := m.Search
+		wasSearching := m.SearchActive
+
 		m.Browser = NewBrowser(notes)
+		if activeFilter != "" {
+			m.Browser.Filter(activeFilter)
+		}
+
 		if selectedID != "" {
-			for i, n := range m.Browser.Notes {
+			for i, n := range m.Browser.FilteredNotes {
 				if n.ID == selectedID {
 					m.Browser.Selected = i
 					break
 				}
 			}
 		}
-		m.Browser.FilteredNotes = m.Browser.Notes
 		m.updateEditor()
 		m.StatusMsg = "Aggiornato (watcher)"
+		_ = wasSearching // SearchActive resta invariato
 	}
 	return m, nil
 }
@@ -614,10 +623,14 @@ func (m *Model) renameCurrentNote(newTitle string) (tea.Model, tea.Cmd) {
 }
 
 // jumpToNote sposta il browser e l'editor sulla nota target.
+// Prima cerca in FilteredNotes (indice coerente con Browser.Selected).
+// Se non trovata, deseleziona il filtro e cerca in Notes.
 func (m *Model) jumpToNote(target *types.Note) {
 	if target == nil {
 		return
 	}
+
+	// Prima tentativ: cerca in FilteredNotes (Selected indica FilteredNotes).
 	for i, n := range m.Browser.FilteredNotes {
 		if n.ID == target.ID {
 			m.Browser.Selected = i
@@ -629,15 +642,23 @@ func (m *Model) jumpToNote(target *types.Note) {
 			return
 		}
 	}
-	for i, n := range m.Browser.Notes {
-		if n.ID == target.ID {
-			m.Browser.Selected = i
-			m.Editor = NewEditorView(n, m.Index)
-			if m.Width > 0 {
-				m.Editor.SetRenderWidth(m.panelRightWidth())
+
+	// Fallback: la nota non è nel filtro attivo. Deseleziona il filtro
+	// e cerca in Notes, dove l'indice di Selected è coerente.
+	if m.Search != "" || m.SearchActive {
+		m.Search = ""
+		m.SearchActive = false
+		m.Browser.Filter("")
+		for i, n := range m.Browser.Notes {
+			if n.ID == target.ID {
+				m.Browser.Selected = i
+				m.Editor = NewEditorView(n, m.Index)
+				if m.Width > 0 {
+					m.Editor.SetRenderWidth(m.panelRightWidth())
+				}
+				m.StatusMsg = "→ " + n.Title + " (filtro disattivato)"
+				return
 			}
-			m.StatusMsg = "→ " + n.Title
-			return
 		}
 	}
 }

@@ -11,7 +11,7 @@ func TestSlugify(t *testing.T) {
 		input, want string
 	}{
 		{"Hello World", "hello-world"},
-		{"Cafè Latte", "caf-latte"},
+		{"Cafè Latte", "cafè-latte"},
 		{"foo_bar-baz", "foo_bar-baz"},
 		{"  spaced  ", "spaced"},
 		{"123 Numbers", "123-numbers"},

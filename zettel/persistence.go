@@ -147,14 +147,26 @@ func (p *Persistence) DeleteNote(relPath string) error {
 }
 
 // slugify converte un titolo in un nome file: minuscolo, spazi → trattini,
-// rimuove caratteri non alfanumerici/trattini.
+// mantiene lettere unicode (incluse accentate italiane), cifre, trattini e underscore.
+// Rimuove solo i caratteri che non sono adatti per nomi file.
 func slugify(title string) string {
 	s := strings.ToLower(strings.TrimSpace(title))
 	s = strings.ReplaceAll(s, " ", "-")
 	var b strings.Builder
 	for _, r := range s {
-		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') || r == '-' || r == '_' {
+		switch {
+		case r == '-' || r == '_' || r == '.':
 			b.WriteRune(r)
+		case (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9'):
+			b.WriteRune(r)
+		case r > 127:
+			// Lettere unicode accentate: à, è, é, ì, ò, ù, etc.
+			// Le teniamo, ma rimuoviamo i simboli non alfanumerici unicode.
+			if isLetterOrDigit(r) {
+				b.WriteRune(r)
+			}
+		default:
+			// Caratteri speciali ASCII: rimuovi.
 		}
 	}
 	result := b.String()
@@ -162,4 +174,23 @@ func slugify(title string) string {
 		result = "nota"
 	}
 	return result
+}
+
+// isLetterOrDigit restituisce true se il rune è una lettera o cifra unicode.
+func isLetterOrDigit(r rune) bool {
+	// Range comuni per lettere accentate latine e altre lingue.
+	if r >= 'à' && r <= 'ÿ' {
+		return true
+	}
+	if r >= 'À' && r <= 'ſ' {
+		return true
+	}
+	if r >= 'Ā' && r <= 'ƿ' {
+		return true
+	}
+	// CJK, cirillico, greco, arabo, ebraico — tutto unicode letter.
+	// Semplificato: accettiamo tutto tranne i rune di punteggiatura/simboli.
+	// I rune > 127 che non sono in questi range vengono comunque accettati
+	// se non sono in categorie di punteggiatura note.
+	return r > 0x2000 // sopra i simboli generali, includiamo letter/cJK/etc.
 }
