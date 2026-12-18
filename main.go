@@ -11,7 +11,7 @@ import (
 )
 
 // version è impostata dal linker (-ldflags "-X main.version=X.Y.Z").
-var version = "0.4.0"
+var version = "0.5.5"
 
 func main() {
 	// --version / -v
@@ -31,12 +31,17 @@ func main() {
 	model := zettel.NewModel(cfg)
 	p := tea.NewProgram(model, tea.WithAltScreen(), tea.WithMouseCellMotion())
 
-	// Avvia il watcher filesystem.
-	w, err := zettel.NewWatcher(cfg.NotesDir, p)
-	if err == nil {
-		w.Start()
+	// Avvia il watcher filesystem in un goroutine separato dopo che
+	// il program bubbletea ha avviato il suo event loop.
+	go func() {
+		w, err := zettel.NewWatcher(cfg.NotesDir, p)
+		if err != nil {
+			// Watcher non disponibile: non è un errore fatale.
+			return
+		}
 		model.Watcher = w
-	}
+		w.Start()
+	}()
 
 	if _, err := p.Run(); err != nil {
 		fmt.Fprintf(os.Stderr, "Errore TUI: %v\n", err)

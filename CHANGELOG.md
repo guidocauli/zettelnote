@@ -1,5 +1,15 @@
 # Changelog — zettelnote
 
+## [0.5.5] - 2026-12-18
+
+### Fixed
+- **Directory vuota**: il TUI ora mostra un messaggio di benvenuto nel pannello destro con suggerimento "Premi n per creare la prima nota" invece di "Nessuna nota selezionata."
+- **Watcher**: avviato in goroutine separato dopo `tea.NewProgram` per evitare possibili deadlock con `program.Send()` prima che il program sia in ascolto
+- **Versione hardcoded**: `main.go` ora riporta `0.5.4` come default (era `0.4.0`)
+
+### Added
+- Test unitari per directory vuota (`tui_empty_test.go`): `TestNewModel_EmptyDir`, `TestNewModel_EmptyDir_CanCreateNote`, `TestNewModel_EmptyDir_ViewNoPanic`, `TestNewModel_NonExistentDir`
+
 ## [0.5.4] - 2026-12-13
 
 ### Fixed

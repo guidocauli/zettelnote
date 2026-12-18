@@ -735,6 +735,14 @@ func (m *Model) View() string {
 	var right strings.Builder
 	if m.Editor != nil {
 		right.WriteString(m.Editor.View())
+	} else if len(m.Browser.Notes) == 0 {
+		// Directory vuota: mostra un benvenuto utile.
+		welcome := lipgloss.NewStyle().
+			Foreground(lipgloss.Color(ColorOverlay)).
+			Italic(true).
+			Render("Nessuna nota in questa directory.\n\n" +
+				"Premi " + lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color(ColorLavender)).Render("n") + " per creare la prima nota.")
+		right.WriteString("\n  " + welcome)
 	} else {
 		right.WriteString("Nessuna nota selezionata.")
 	}
